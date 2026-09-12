@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1",
+    {
+      "AgentRegistryService": "urn:kanzo:did-agent:v1#AgentRegistryService"
+    }
+  ],
+  "id": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller",
+  "verificationMethod": [
+    {
+      "id": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller#controller-key-1",
+      "type": "JsonWebKey2020",
+      "controller": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "YmYp4_N523y4ucDHRa3KW9RL5lbAG5TpWZ4ntSXpWbc",
+        "y": "jRHgvCCRwms2G9fQH_iinG1xtPFn88volCAywSazEy0",
+        "alg": "ES256",
+        "use": "sig"
+      }
+    }
+  ],
+  "authentication": [
+    "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller#controller-key-1"
+  ],
+  "assertionMethod": [
+    "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller#controller-key-1"
+  ],
+  "service": [
+    {
+      "id": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller#agent-registry",
+      "type": "AgentRegistryService",
+      "serviceEndpoint": "https://raw.githubusercontent.com/Kanzo-Tech/did-agent-poc/main/demo/controller/registry.json"
+    }
+  ]
+}

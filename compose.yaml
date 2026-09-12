@@ -1,0 +1,10 @@
+name: did-agent-poc
+
+services:
+  resolver:
+    build:
+      context: .
+    image: did-agent-poc:0.1.0
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

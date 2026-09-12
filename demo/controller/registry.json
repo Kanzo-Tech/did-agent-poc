@@ -1,0 +1,17 @@
+{
+  "id": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller#agent-registry",
+  "type": "AgentRegistry",
+  "controller": "did:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller",
+  "registryVersion": "1.0",
+  "updated": "2026-09-12T11:30:59Z",
+  "agents": {
+    "planner-01": {
+      "id": "did:agent:web:raw.githubusercontent.com:Kanzo-Tech:did-agent-poc:main:demo:controller:planner-01",
+      "didDocumentUrl": "https://raw.githubusercontent.com/Kanzo-Tech/did-agent-demo-identities/c9acb2f856281156bdcdb72ff618fb3b331bdd76/agents/planner-01/did.json",
+      "created": "2026-09-12T11:30:59Z",
+      "updated": "2026-09-12T11:30:59Z",
+      "versionId": "c9acb2f856281156bdcdb72ff618fb3b331bdd76",
+      "deactivated": false
+    }
+  }
+}
