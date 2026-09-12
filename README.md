@@ -18,8 +18,8 @@ The proof of concept includes:
 - A command-line resolver.
 - An HTTP resolution endpoint.
 - Automated tests for provisioning, validation and resolution.
+- Issuance and verification of agent Verifiable Credentials secured with JOSE/JWS and ES256.
 
-Verifiable Credentials, X.509 integration, additional cryptographic profiles and production trust infrastructure are outside the current demonstration scope.
 
 ## Demonstration model
 
@@ -89,6 +89,22 @@ The `planner-01` DID Document declares three service categories:
 - `AgentContractService`, providing the location of its contract summary.
 
 These endpoints are public demonstration descriptors. They do not represent production agent services.
+
+## Verifiable Credentials
+
+The demonstration includes two Verifiable Credentials issued by the controller for `planner-01`:
+
+- `AgentRegistrationCredential` asserts that the agent is registered under the controller, uses the `basic` profile and has an active registration status.
+- `AgentCapabilityCredential` asserts that the agent is authorized for the demonstration task-planning capability through its interaction service.
+
+The credentials conform to the Verifiable Credentials Data Model v2.0 and are secured as compact JWS documents using `ES256`. The protected `kid` header identifies the controller verification method authorized through `assertionMethod`.
+
+Each credential is published in two forms:
+
+- A readable unsecured JSON representation used to inspect its claims.
+- An `application/vc+jwt` representation cryptographically signed by the controller.
+
+The corresponding private key is never included in either public repository.
 
 ## Local setup
 
@@ -226,6 +242,25 @@ PYTHONPATH=src python -m did_agent.cli provision-agent \
   --identity-repository ../did-agent-demo-identities
 ```
 
+Issue the two demonstration credentials:
+
+```bash
+PYTHONPATH=src python -m did_agent.cli provision-credentials \
+  --agent-id planner-01 \
+  --identity-repository ../did-agent-demo-identities
+```
+
+The command uses the existing encrypted controller private key, validates its correspondence with the published public key, signs both credentials and updates the agent credential index.
+
+Verify a signed credential:
+
+```bash
+PYTHONPATH=src python -m did_agent.cli verify-credential \
+  --credential ../did-agent-demo-identities/agents/planner-01/credentials/agent-registration.vc.jwt
+```
+
+Verification uses the public JWK contained in the controller DID Document and checks that the selected verification method is authorized through `assertionMethod`.
+
 Provisioning commands do not overwrite existing identity artifacts. Private-key passwords are requested interactively and must contain at least 16 characters.
 
 ## Repository structure
@@ -248,6 +283,9 @@ did-agent-poc/
 │       ├── provisioning.py
 │       ├── registry.py
 │       ├── resolver.py
+│       ├── credential_provisioning.py
+│       ├── credential_verification.py
+│       ├── credentials.py
 │       └── validation.py
 ├── tests/
 ├── Dockerfile

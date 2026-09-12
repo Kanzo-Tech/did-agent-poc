@@ -15,7 +15,7 @@ ACCEPT_HEADER = (
     "application/json;q=0.9"
 )
 
-USER_AGENT = "did-agent-poc/0.1.0"
+USER_AGENT = "did-agent-poc/0.2.0"
 
 
 def fetch_json_document(

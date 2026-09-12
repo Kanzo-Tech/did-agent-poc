@@ -13,7 +13,7 @@ from did_agent.resolver import (
 app = FastAPI(
     title="did:agent Proof of Concept",
     description="Experimental implementation of the did:agent method.",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 
